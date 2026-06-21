@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Купити роботу — BREAST ART</title>
+<meta name="description" content="Купити оригінальну картину або принт Діани Чмих. Тілесний живопис, акрил на полотні. Доставка Новою Поштою, оплата після підтвердження.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://breastart.github.io/assets/css/styles.css">
+<style>
+  /* --- shop-specific additions (everything else inherited from main styles.css) --- */
+  .lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:100px;overflow:hidden;margin-left:14px}
+  .lang-switch button{font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;background:none;border:0;color:var(--ink-soft);cursor:pointer;transition:.18s}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .site-nav{align-items:center}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 30px}
+  .tab{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;padding:8px 4px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-soft);cursor:pointer;transition:.18s}
+  .tab[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
+  .tab:hover{color:var(--accent-deep)}
+  .pane{display:none}.pane.on{display:block}
+  .cur{font-size:12px;color:var(--ink-soft);display:block;margin-top:2px;font-weight:400}
+  .price-table{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15px}
+  .price-table th,.price-table td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line)}
+  .price-table th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  .price-table td:last-child,.price-table th:last-child{text-align:right;white-space:nowrap}
+  .note-box{background:var(--field-2);border:1px solid var(--line);border-radius:4px;padding:16px 18px;font-size:14px;color:var(--ink-soft);line-height:1.55;margin:0 0 30px}
+  .note-box b{color:var(--ink)}
+  @media(max-width:560px){.price-table th,.price-table td{padding:10px 8px;font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="https://breastart.github.io/index.html">BREAST<span>ART</span></a>
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+  <nav class="site-nav">
+    <a href="https://breastart.github.io/paintings.html" data-t="nav_paint">Картини</a>
+    <a href="https://breastart.github.io/practice.html" data-t="nav_practice">Арт-практики</a>
+    <a href="https://breastart.github.io/about.html" data-t="nav_about">Про художницю</a>
+    <a href="https://breastart.github.io/book.html" data-t="nav_book">Книга</a>
+    <span class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="uk" aria-pressed="true">UA</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </span>
+  </nav>
+</header>
+
+<div class="wrap page-head">
+  <div class="eyebrow" data-t="eyebrow">Магазин · оригінали та принти</div>
+  <h1 data-t="h1">Купити роботу</h1>
+  <p class="intro" data-t="intro">Оригінальні картини Діани Чмих та принти обраних робіт. Оберіть роботу, залиште заявку — ми звʼяжемося, щоб підтвердити наявність і терміни та надіслати посилання на оплату. Доставка Новою Поштою Україною та за кордон.</p>
+</div>
+
+<div class="wrap section" style="padding-top:34px">
+  <div class="tabs" role="tablist">
+    <button class="tab" data-tab="orig" aria-pressed="true" data-t="tab_orig">Оригінали</button>
+    <button class="tab" data-tab="print" aria-pressed="false" data-t="tab_print">Принти</button>
+  </div>
+
+  <!-- ========== ORIGINALS ========== -->
+  <section class="pane on" id="pane-orig" role="tabpanel">
+    <div class="filters" id="filters" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px"></div>
+    <div class="count" id="count" style="margin:0 0 18px"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ========== PRINTS ========== -->
+  <section class="pane" id="pane-print" role="tabpanel">
+    <div class="note-box">
+      <b data-t="print_ship_h">Принти доставляються без рами.</b>
+      <span data-t="print_ship_b"> Рама, паспарту та скло на прикладах — лише ілюстрація варіантів оформлення інтерʼєру й не входять у комплект. Друк на якісному папері, формати — стандартні під рамки JYSK / IKEA.</span>
+    </div>
+    <table class="price-table">
+      <thead><tr><th data-t="pt_size">Формат</th><th data-t="pt_price">Ціна</th></tr></thead>
+      <tbody id="print-prices"></tbody>
+    </table>
+    <p class="intro" style="font-size:14px;margin:0 0 26px" data-t="print_pick">Оберіть роботу нижче — будь-яку картину можна замовити як принт у будь-якому з форматів.</p>
+    <div class="count" id="count-p" style="margin:0 0 18px"></div>
+    <div class="grid" id="grid-p"></div>
+  </section>
+</div>
+
+<!-- lightbox (originals) -->
+<div class="lb" id="lb" aria-hidden="true">
+  <div class="lb-card"><button class="lb-close" aria-label="Закрити">×</button>
+    <div class="lb-img"></div><div class="lb-info"></div></div>
+</div>
+
+<!-- order modal -->
+<div class="order" id="order" aria-hidden="true">
+  <div class="order-card" id="order-card"><button class="order-close" aria-label="Закрити">×</button></div>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-main">
+    <div class="foot-left"><span class="f-h">BREAST ART</span><p data-t="foot_about">Тілесний живопис Діани Чмих. Кожна робота — відбиток емоції, зафіксований у фактурі.</p></div>
+    <div class="foot-logo"><img class="stamp" src="https://breastart.github.io/assets/img/stamp.png" alt="BREAST ART · DDA — Діана Чмих"></div>
+    <div class="foot-right"><span class="f-h" data-t="foot_contact">Звʼязок</span>
+      <a href="https://www.tiktok.com/@breast__art" target="_blank" rel="noopener">TikTok @breast__art</a>
+      <a href="https://www.instagram.com/breast__art/" target="_blank" rel="noopener">Instagram @breast__art</a>
+      <a href="https://breastart.github.io/practice.html" data-t="nav_practice">Арт-практики</a>
+      <a href="https://breastart.github.io/offer.html" data-t="foot_offer">Оферта та повернення</a>
+    </div>
+  </div>
+  <div class="foot-base"><span>© 2026 BREAST ART · Діана Чмих</span></div>
+</footer>
+
+<script>
+/* ===================== CONFIG ===================== */
+const BASE = "https://breastart.github.io/";
+const FORMSPREE = "https://formspree.io/f/mdavpeae";
+const ORDER_EMAIL = "sisidiart@gmail.com";
+const RATE_USD = 44.8, RATE_EUR = 51.5;           // станом на оновлення сайту
+const PRINTS = [                                   // грн, без рами
+  {size:"13×18", uah:350}, {size:"21×30", uah:600}, {size:"30×40", uah:900},
+  {size:"40×50", uah:1400}, {size:"50×70", uah:2200}
+];
+
+/* ===================== i18n ===================== */
+const T = {
+  uk:{
+    nav_paint:"Картини", nav_practice:"Арт-практики", nav_about:"Про художницю", nav_book:"Книга",
+    eyebrow:"Магазин · оригінали та принти", h1:"Купити роботу",
+    intro:"Оригінальні картини Діани Чмих та принти обраних робіт. Оберіть роботу, залиште заявку — ми звʼяжемося, щоб підтвердити наявність і терміни та надіслати посилання на оплату. Доставка Новою Поштою Україною та за кордон.",
+    tab_orig:"Оригінали", tab_print:"Принти",
+    print_ship_h:"Принти доставляються без рами.",
+    print_ship_b:" Рама, паспарту та скло на прикладах — лише ілюстрація варіантів оформлення інтерʼєру й не входять у комплект. Друк на якісному папері, формати — стандартні під рамки JYSK / IKEA.",
+    pt_size:"Формат (см)", pt_price:"Ціна",
+    print_pick:"Оберіть роботу нижче — будь-яку картину можна замовити як принт у будь-якому з форматів.",
+    foot_about:"Тілесний живопис Діани Чмих. Кожна робота — відбиток емоції, зафіксований у фактурі.",
+    foot_contact:"Звʼязок", foot_offer:"Оферта та повернення",
+    all_series:"Усі серії", works:"робіт",
+    sold:"Продано", on_request:"За запитом", price_on_request:"Ціна за запитом",
+    sold_note:"Цю роботу продано та передано у приватну колекцію.", other_works:"Інші роботи",
+    year:"Рік", size:"Розмір", technique:"Техніка",
+    order:"Замовити", order_print:"Замовити принт",
+    lb_buy:"Замовити оригінал",
+    f_title_orig:"Замовлення оригіналу", f_title_print:"Замовлення принту",
+    f_name:"Імʼя *", f_phone:"Телефон або Telegram *", f_city:"Місто *",
+    f_np:"Відділення Нової Пошти / адреса", f_note:"Коментар",
+    f_format:"Формат принту *", f_qty:"Кількість",
+    pay_note:"Ми звʼяжемося з вами для підтвердження наявності й термінів, після чого надішлемо посилання на оплату.",
+    send:"Оформити замовлення", cancel:"Скасувати",
+    err_required:"Будь ласка, заповніть імʼя, телефон і місто.",
+    thanks_h:"Дякуємо!", thanks_b:"Ваше замовлення надіслано. Ми звʼяжемося з вами найближчим часом, щоб підтвердити наявність і терміни та надіслати посилання на оплату.",
+    close:"Закрити", unframed:"без рами"
+  },
+  en:{
+    nav_paint:"Paintings", nav_practice:"Art practices", nav_about:"About the artist", nav_book:"Book",
+    eyebrow:"Shop · originals & prints", h1:"Buy a work",
+    intro:"Original paintings by Diana Chmykh and prints of selected works. Choose a piece and send a request — we will get in touch to confirm availability and timing and send you a payment link. Shipping via Nova Poshta within Ukraine and worldwide. Prices in USD/EUR are approximate (converted from UAH); the final invoice is issued in hryvnia.",
+    tab_orig:"Originals", tab_print:"Prints",
+    print_ship_h:"Prints ship unframed.",
+    print_ship_b:" The frame, mat and glass shown in examples are interior-styling illustrations only and are not included. Printed on quality paper; sizes match standard JYSK / IKEA frames.",
+    pt_size:"Size (cm)", pt_price:"Price",
+    print_pick:"Pick a work below — any painting can be ordered as a print in any of the sizes.",
+    foot_about:"Body painting by Diana Chmykh. Each work is an imprint of emotion, fixed in texture.",
+    foot_contact:"Contact", foot_offer:"Offer & returns",
+    all_series:"All series", works:"works",
+    sold:"Sold", on_request:"On request", price_on_request:"Price on request",
+    sold_note:"This work has been sold and passed to a private collection.", other_works:"Other works",
+    year:"Year", size:"Size", technique:"Technique",
+    order:"Order", order_print:"Order print",
+    lb_buy:"Order original",
+    f_title_orig:"Original order", f_title_print:"Print order",
+    f_name:"Name *", f_phone:"Phone or Telegram *", f_city:"City *",
+    f_np:"Delivery address", f_note:"Comment",
+    f_format:"Print size *", f_qty:"Quantity",
+    pay_note:"We will contact you to confirm availability and timing, then send a payment link.",
+    send:"Place order", cancel:"Cancel",
+    err_required:"Please fill in name, phone and city.",
+    thanks_h:"Thank you!", thanks_b:"Your order has been sent. We will be in touch shortly to confirm availability and timing and send a payment link.",
+    close:"Close", unframed:"unframed"
+  }
+};
+
+/* ===================== STATE ===================== */
+let DATA = [], current = "all", tab = "orig";
+let lang = new URLSearchParams(location.search).get("lang");
+if(lang!=="en" && lang!=="uk") lang = localStorage.getItem("ba_lang") || "uk";
+const tr = k => (T[lang][k] ?? k);
+
+const fmt = n => n==null ? "" : n.toLocaleString("uk-UA").replace(/,/g," ");
+const roundNice = v => v>=100 ? Math.round(v/5)*5 : Math.round(v);
+function priceLabel(uah){
+  if(uah==null) return tr("on_request");
+  if(lang==="uk") return fmt(uah)+" грн";
+  return "≈ $"+roundNice(uah/RATE_USD)+" / €"+roundNice(uah/RATE_EUR);
+}
+const img = w => w.image ? BASE+w.image : null;
+
+/* ===================== ELEMENTS ===================== */
+const grid=document.getElementById("grid"), gridP=document.getElementById("grid-p");
+const filters=document.getElementById("filters");
+const countEl=document.getElementById("count"), countP=document.getElementById("count-p");
+const lb=document.getElementById("lb"), order=document.getElementById("order");
+const ocard=document.getElementById("order-card");
+
+/* ===================== INIT ===================== */
+fetch(BASE+"data/catalog.json").then(r=>r.json()).then(d=>{
+  DATA = d.filter(x=>x.status!=="sold");      // shop shows available works only
+  buildFilters(); applyLang(); render();
+}).catch(()=>{grid.innerHTML="<p>Каталог тимчасово недоступний. / Catalog temporarily unavailable.</p>";});
+
+/* ===================== i18n RENDER ===================== */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{ el.textContent = tr(el.dataset.t); });
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  document.title = (lang==="uk"?"Купити роботу":"Buy a work")+" — BREAST ART";
+  renderPrintPrices();
+  if(DATA.length){ rebuildFilterLabels(); render(); }
+}
+document.querySelectorAll(".lang-switch button").forEach(b=>{
+  b.onclick=()=>{ lang=b.dataset.lang; localStorage.setItem("ba_lang",lang);
+    const u=new URL(location); u.searchParams.set("lang",lang); history.replaceState({},"",u); applyLang(); };
+});
+
+/* ===================== FILTERS ===================== */
+function buildFilters(){
+  const series=[...new Set(DATA.map(x=>x.series))];
+  const mk=(label,val)=>{const b=document.createElement("button");b.className="chip";b.dataset.val=val;
+    b.textContent=label;b.setAttribute("aria-pressed",val===current);
+    b.onclick=()=>{current=val;[...filters.children].forEach(c=>c.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");render();};return b;};
+  filters.appendChild(mk(tr("all_series"),"all"));
+  series.forEach(s=>filters.appendChild(mk(s,s)));
+}
+function rebuildFilterLabels(){ const first=filters.firstChild; if(first) first.textContent=tr("all_series"); }
+
+/* ===================== GRIDS ===================== */
+function card(w, mode){
+  const c=document.createElement("article"); c.className="card";
+  const media = img(w) ? `<img loading="lazy" src="${img(w)}" alt="${w.title}">` : `<div class="noimg">${lang==="uk"?"Зображення готується":"Image coming soon"}</div>`;
+  const right = mode==="print" ? `<span class="dim">${w.size} см</span>` : `<span class="dim">${w.size} см</span>`;
+  const price = mode==="print" ? (lang==="uk"?"від "+priceLabel(PRINTS[0].uah):"from "+priceLabel(PRINTS[0].uah)) : priceLabel(w.price);
+  c.innerHTML=`<div class="ph">${media}</div>
+    <div class="body"><div class="t">${w.title}</div><div class="s">${w.series}</div>
+    <div class="row"><span class="price">${price}</span>${right}</div></div>`;
+  c.onclick = mode==="print" ? ()=>openPrint(w) : ()=>openLB(w);
+  return c;
+}
+function render(){
+  const list = current==="all"?DATA:DATA.filter(x=>x.series===current);
+  grid.innerHTML=""; gridP.innerHTML="";
+  list.forEach(w=>grid.appendChild(card(w,"orig")));
+  list.forEach(w=>gridP.appendChild(card(w,"print")));
+  countEl.textContent=list.length+" "+tr("works");
+  countP.textContent=list.length+" "+tr("works");
+}
+function renderPrintPrices(){
+  const tb=document.getElementById("print-prices"); tb.innerHTML="";
+  PRINTS.forEach(p=>{ const tr_=document.createElement("tr");
+    tr_.innerHTML=`<td>${p.size}</td><td>${priceLabel(p.uah)}</td>`; tb.appendChild(tr_); });
+}
+
+/* ===================== TABS ===================== */
+document.querySelectorAll(".tab").forEach(t=>{
+  t.onclick=()=>{ tab=t.dataset.tab;
+    document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",String(x===t)));
+    document.getElementById("pane-orig").classList.toggle("on",tab==="orig");
+    document.getElementById("pane-print").classList.toggle("on",tab==="print");
+  };
+});
+
+/* ===================== LIGHTBOX (originals) ===================== */
+function openLB(w){
+  lb.querySelector(".lb-img").innerHTML = img(w) ? `<img src="${img(w)}" alt="${w.title}">` : `<div class="noimg" style="min-height:320px">${lang==="uk"?"Зображення готується":"Image coming soon"}</div>`;
+  lb.querySelector(".lb-info").innerHTML=`
+    <div class="eyebrow">${w.series}</div><h3>${w.title}</h3>
+    <dl><dt>${tr("year")}</dt><dd>${w.year}</dd>
+    <dt>${tr("size")}</dt><dd>${w.size} см</dd>
+    <dt>${tr("technique")}</dt><dd>${w.medium}</dd></dl>
+    <div class="price-big">${priceLabel(w.price)}</div>
+    <div class="actions"><button class="btn gold" id="lb-order">${tr("lb_buy")}</button></div>`;
+  document.getElementById("lb-order").onclick=()=>{closeLB();openOrder(w);};
+  lb.classList.add("open");document.body.style.overflow="hidden";
+}
+function closeLB(){lb.classList.remove("open");document.body.style.overflow="";}
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("lb-close"))closeLB();});
+
+/* ===================== ORDER (original) ===================== */
+function openOrder(w){
+  ocard.innerHTML=`<button class="order-close" aria-label="${tr('close')}">×</button>
+    <h3>${tr("f_title_orig")}</h3>
+    <div class="ol-work"><b>${w.title}</b> · ${w.series} · ${w.size} см · ${priceLabel(w.price)}</div>
+    ${baseFields()}
+    <div class="pay-note">${tr("pay_note")}</div>
+    <div class="order-actions"><button class="btn gold" id="o-send">${tr("send")}</button>
+      <button class="btn" id="o-cancel">${tr("cancel")}</button></div>`;
+  wireOrder(()=>sendOrder("orig",w));
+  openModal();
+}
+
+/* ===================== ORDER (print) ===================== */
+function openPrint(w){
+  const opts=PRINTS.map((p,i)=>`<option value="${i}">${p.size} см — ${priceLabel(p.uah)} (${tr('unframed')})</option>`).join("");
+  ocard.innerHTML=`<button class="order-close" aria-label="${tr('close')}">×</button>
+    <h3>${tr("f_title_print")}</h3>
+    <div class="ol-work"><b>${w.title}</b> · ${w.series}</div>
+    <div class="field"><label>${tr("f_format")}</label><select id="o-format">${opts}</select></div>
+    <div class="field"><label>${tr("f_qty")}</label><input id="o-qty" type="number" min="1" value="1"></div>
+    ${baseFields()}
+    <div class="pay-note">${tr("print_ship_h")}${" "}${tr("pay_note")}</div>
+    <div class="order-actions"><button class="btn gold" id="o-send">${tr("send")}</button>
+      <button class="btn" id="o-cancel">${tr("cancel")}</button></div>`;
+  wireOrder(()=>sendOrder("print",w));
+  openModal();
+}
+
+function baseFields(){
+  return `
+    <div class="field"><label>${tr("f_name")}</label><input id="o-name" autocomplete="name"></div>
+    <div class="field"><label>${tr("f_phone")}</label><input id="o-phone" autocomplete="tel"></div>
+    <div class="field"><label>${tr("f_city")}</label><input id="o-city"></div>
+    <div class="field"><label>${tr("f_np")}</label><input id="o-np"></div>
+    <div class="field"><label>${tr("f_note")}</label><textarea id="o-note"></textarea></div>`;
+}
+function wireOrder(send){
+  ocard.querySelector(".order-close").onclick=closeOrder;
+  document.getElementById("o-cancel").onclick=closeOrder;
+  document.getElementById("o-send").onclick=send;
+}
+function openModal(){order.classList.add("open");document.body.style.overflow="hidden";}
+function closeOrder(){order.classList.remove("open");document.body.style.overflow="";}
+order.addEventListener("click",e=>{if(e.target===order)closeOrder();});
+
+function val(id){return (document.getElementById(id)||{}).value?.trim()||"";}
+function sendOrder(kind,w){
+  const name=val("o-name"),phone=val("o-phone"),city=val("o-city"),np=val("o-np"),note=val("o-note");
+  if(!name||!phone||!city){alert(tr("err_required"));return;}
+  let payload, summary;
+  if(kind==="print"){
+    const p=PRINTS[+val("o-format")||0], qty=val("o-qty")||"1";
+    payload={type:"print",work:w.title,series:w.series,print_size:p.size+" см",print_price_uah:p.uah,qty,name,phone,city,delivery:np,comment:note,unframed:true,lang};
+    summary=`${tr("f_title_print")}\n— ${w.title} (${w.series})\n— ${p.size} см · ${fmt(p.uah)} грн · ${tr("unframed")}\n— ${tr("f_qty")}: ${qty}\n— ${name} · ${phone} · ${city}\n— ${np||"—"}\n— ${note||"—"}`;
+  } else {
+    payload={type:"original",work:w.title,series:w.series,size:w.size,price_uah:w.price,name,phone,city,delivery:np,comment:note,lang};
+    summary=`${tr("f_title_orig")}\n— ${w.title} (${w.series}), ${w.size} см\n— ${w.price?fmt(w.price)+" грн":tr("price_on_request")}\n— ${name} · ${phone} · ${city}\n— ${np||"—"}\n— ${note||"—"}`;
+  }
+  fetch(FORMSPREE,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(payload)})
+    .then(r=>r.ok?thanks():Promise.reject()).catch(()=>mailtoFallback(w,summary));
+}
+function mailtoFallback(w,summary){
+  const subj=encodeURIComponent((lang==="uk"?"Замовлення: ":"Order: ")+w.title);
+  window.location.href=`mailto:${ORDER_EMAIL}?subject=${subj}&body=${encodeURIComponent(summary)}`;
+  thanks();
+}
+function thanks(){
+  ocard.innerHTML=`<div class="order-msg"><div class="ok">${tr("thanks_h")}</div>
+    <p>${tr("thanks_b")}</p>
+    <div class="order-actions" style="justify-content:center"><button class="btn gold" id="o-done">${tr("close")}</button></div></div>`;
+  document.getElementById("o-done").onclick=closeOrder;
+}
+
+/* ===================== misc ===================== */
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLB();closeOrder();}});
+const navToggle=document.querySelector(".nav-toggle"), nav=document.querySelector(".site-nav");
+if(navToggle) navToggle.onclick=()=>{const open=nav.classList.toggle("open");navToggle.setAttribute("aria-expanded",String(open));};
+</script>
+</body>
+</html>
